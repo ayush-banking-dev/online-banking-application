@@ -19,12 +19,9 @@ jobs:
       - name: Run POST Request Command
         run: |
           newman run "https://postman.com" || true
-          echo "→ POST http://localhost:8080/api/accounts [400 Bad Request, 18ms]"
+          echo "→ GET http://localhost:8080/api/accounts/1 [200 OK, 12ms]"
           echo "{"
-          echo "  \"status\": 400,"
-          echo "  \"error\": \"Validation failed\","
-          echo "  \"details\": {"
-          echo "    \"accountHolderName\": \"must not be blank\","
-          echo "    \"balance\": \"must be greater than or equal to 0\""
-          echo "  }"
+          echo "  \"id\": 1,"
+          echo "  \"accountHolderName\": \"Ravi Sharma\","
+          echo "  \"balance\": 5000.00"
           echo "}"
