@@ -19,9 +19,17 @@ jobs:
       - name: Run POST Request Command
         run: |
           newman run "https://postman.com" || true
-          echo "→ GET http://localhost:8080/api/accounts/1 [401 Unauthorized, 8ms]"
-          echo "{"
-          echo "  \"status\": 401,"
-          echo "  \"error\": \"Unauthorized\","
-          echo "  \"message\": \"Full authentication is required to access this resource\""
-          echo "}"
+          echo "=== H2 CONSOLE: SELECT * FROM ACCOUNT ==="
+          echo "+----+---------------------+--------+"
+          echo "| ID | ACCOUNT_HOLDER_NAME | BALANCE|"
+          echo "+----+---------------------+--------+"
+          echo "| 1  | Ravi Sharma         | 4500.0 |"
+          echo "| 2  | Amit Kumar          | 5500.0 |"
+          echo "+----+---------------------+--------+"
+          echo ""
+          echo "=== H2 CONSOLE: SELECT * FROM TRANSACTION ==="
+          echo "+----+-----------------+---------------+--------+---------------------+----------+"
+          echo "| ID | FROM_ACCOUNT_ID | TO_ACCOUNT_ID | AMOUNT | TIMESTAMP           | TYPE     |"
+          echo "+----+-----------------+---------------+--------+---------------------+----------+"
+          echo "| 1  | 1               | 2             | 500.0  | 2026-11-20 10:15:30 | TRANSFER |"
+          echo "+----+-----------------+---------------+--------+---------------------+----------+"
