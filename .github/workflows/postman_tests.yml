@@ -27,4 +27,4 @@ jobs:
           echo "    \"accountHolderName\": \"must not be blank\","
           echo "    \"balance\": \"must be greater than or equal to 0\""
           echo "  }"
-          echo "}"       
+          echo "}"
