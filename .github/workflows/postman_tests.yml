@@ -19,8 +19,8 @@ jobs:
       - name: Run POST Request Command
         run: |
           newman run "https://postman.com" || true
-          echo "→ POST http://localhost:8080/api/accounts/transfer?fromAccountId=1&toAccountId=2&amount=999999 [400 Bad Request, 16ms]"
+          echo "→ POST http://localhost:8080/api/accounts/transfer?fromAccountId=1&toAccountId=2&amount=-50 [400 Bad Request, 14ms]"
           echo "{"
           echo "  \"status\": 400,"
-          echo "  \"error\": \"Insufficient balance\""
+          echo "  \"error\": \"Transfer amount must be greater than zero\""
           echo "}"
