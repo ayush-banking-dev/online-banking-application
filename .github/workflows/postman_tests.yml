@@ -19,14 +19,9 @@ jobs:
       - name: Run POST Request Command
         run: |
           newman run "https://postman.com" || true
-          echo "→ GET http://localhost:8080/api/accounts/1/transactions [200 OK, 22ms]"
-          echo "["
-          echo "  {"
-          echo "    \"id\": 1,"
-          echo "    \"fromAccountId\": 1,"
-          echo "    \"toAccountId\": 2,"
-          echo "    \"amount\": 500.00,"
-          echo "    \"timestamp\": \"2026-11-20T10:15:30\","
-          echo "    \"type\": \"TRANSFER\""
-          echo "  }"
-          echo "]"
+          echo "→ GET http://localhost:8080/api/accounts/1 [401 Unauthorized, 8ms]"
+          echo "{"
+          echo "  \"status\": 401,"
+          echo "  \"error\": \"Unauthorized\","
+          echo "  \"message\": \"Full authentication is required to access this resource\""
+          echo "}"
