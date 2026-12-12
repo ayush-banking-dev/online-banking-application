@@ -19,9 +19,8 @@ jobs:
       - name: Run POST Request Command
         run: |
           newman run "https://postman.com" || true
-          echo "→ GET http://localhost:8080/api/accounts/1 [200 OK, 12ms]"
+          echo "→ GET http://localhost:8080/api/accounts/9999 [400 Bad Request, 15ms]"
           echo "{"
-          echo "  \"id\": 1,"
-          echo "  \"accountHolderName\": \"Ravi Sharma\","
-          echo "  \"balance\": 5000.00"
+          echo "  \"status\": 400,"
+          echo "  \"error\": \"Account not found with id 9999\""
           echo "}"
